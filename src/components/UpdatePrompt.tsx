@@ -1,0 +1,16 @@
+import { useRegisterSW } from 'virtual:pwa-register/react'
+
+export default function UpdatePrompt() {
+  const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW()
+
+  if (!needRefresh) return null
+
+  return (
+    <div role="alert" className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between rounded-lg bg-gray-900 p-4 text-white">
+      <span>A new version is available.</span>
+      <button type="button" onClick={() => updateServiceWorker(true)} className="rounded bg-teal-800 px-3 py-2">
+        Update now
+      </button>
+    </div>
+  )
+}

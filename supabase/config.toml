@@ -1,0 +1,3 @@
+# send-push is called by your server or a database webhook, so it checks its own secret
+[functions.send-push]
+verify_jwt = false

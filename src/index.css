@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* System fonts load instantly and work offline. */
+body { margin: 0; background: #f5f7f7; color: #10262a; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }

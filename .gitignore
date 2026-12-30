@@ -1,0 +1,16 @@
+node_modules
+dist
+dev-dist
+*.log
+*.local
+
+# secrets: never commit these
+.env
+.env.*
+!.env.example
+supabase/.temp
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
