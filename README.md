@@ -52,6 +52,37 @@ npm run dev
 
 With no `.env` file the app runs in **demo mode**: there is no login, and "uploading" is only pretended, so notes are removed from the queue without being stored anywhere.
 
+## Environment variables (.env)
+
+You only need a `.env` file for Supabase or push notifications. Without one, the app runs in demo mode.
+
+1. Copy the example file in the project folder:
+
+```bash
+cp .env.example .env
+```
+
+On Windows Command Prompt, use `copy .env.example .env`.
+
+2. Fill in the values:
+
+```
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+VITE_VAPID_PUBLIC_KEY=your-vapid-public-key
+```
+
+| Variable | Needed for | Where to get it |
+| --- | --- | --- |
+| `VITE_SUPABASE_URL` | Supabase | Your Supabase project's API settings |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase | Your Supabase project's API keys |
+| `VITE_VAPID_PUBLIC_KEY` | Push notifications | `npx web-push generate-vapid-keys` |
+
+3. Restart `npm run dev`. For a deployed app, add the same variables in your host's settings and redeploy.
+
+- `.env` is listed in `.gitignore`, so it is not pushed to GitHub. `.env.example` is, so keep its values empty.
+- `VITE_` values are visible to anyone using the app. Never put a secret key, service-role key or VAPID private key in them.
+
 ## Make it yours
 
 - [ ] Edit `app.config.ts` (name, short name, description, colors, language, database name)
